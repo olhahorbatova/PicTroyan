@@ -1,5 +1,6 @@
 from base64 import decode
 from PIL import Image
+import math
 img = Image.open('cat.jpg')
 
 def secret_text(text):
@@ -54,7 +55,7 @@ def header_extract(list_header):
     int_header = int(str_header, 2)
     return int_header
 
-def extractor(img, lenght_extract, header):
+def extractor(img):
     pointer = 0
     li = []
     img = Image.open(img)
@@ -63,6 +64,7 @@ def extractor(img, lenght_extract, header):
     width, height = img.size
     first_pixels = [pixels[x, y] for x in range(width) for y in range(height)][:11]
     msg_len = header_extract(first_pixels)
+    lenght_extract = math.ceil((msg_len + 32) / 3)#fixed pixels amount for save sessions header
     for x in range(0, width):
         for y in range(0, height):
             if pointer >= lenght_extract:
@@ -78,7 +80,7 @@ def extractor(img, lenght_extract, header):
                 li_bit.append(0)
             if  li[i][j] % 2 == 1:
                 li_bit.append(1)
-            if len(li_bit) == header + 32:
+            if len(li_bit) == msg_len + 32:
                 break
 
     lenlibit = len(li_bit)
@@ -93,5 +95,5 @@ def extractor(img, lenght_extract, header):
 
 
 if __name__ == "__main__":
-    cat, list1, total = injection('cat.jpg', 'Dangerous script')
-    print(extractor('cat_secret.png', len(list1), total - 32))
+    cat, list1, total = injection('cat.jpg', 'Has started')
+    print(extractor('cat_secret.png'))

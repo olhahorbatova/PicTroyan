@@ -34,7 +34,7 @@ def decrypt():
         messagebox.showwarning("Error", "Choose image for decrypt!")
         return
 
-    result = extractor(selected_file, last_len, last_header)
+    result = extractor(selected_file)
     text_box.delete("1.0", tk.END)
     text_box.insert("1.0", result)
 
