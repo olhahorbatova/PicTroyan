@@ -64,7 +64,7 @@ def extractor(img):
     width, height = img.size
     first_pixels = [pixels[x, y] for x in range(width) for y in range(height)][:11]
     msg_len = header_extract(first_pixels)
-    lenght_extract = math.ceil((msg_len + 32) / 3)#fixed pixels amount for save sessions header
+    lenght_extract = math.ceil((msg_len + 32) / 3)#fixed pixels amount
     for x in range(0, width):
         for y in range(0, height):
             if pointer >= lenght_extract:
